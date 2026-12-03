@@ -1,0 +1,155 @@
+/*
+ * The token contract: standard KEYS, no values.
+ *
+ * Every colour and font key below is empty on purpose. The values come from the
+ * project's own palette and fonts. This file only fixes the names and their jobs,
+ * so that components can be written once and work with any palette.
+ *
+ * How to use it
+ * 1. Copy this into the app's globals.css.
+ * 2. Fill each key from the project. Either a value, or an alias if the project
+ *    already has its own variables:   --color-brand: var(--primary);
+ * 3. Run:  node scripts/check-contrast.mjs path/to/globals.css
+ *    It lists keys that are still empty and pairs that cannot be read.
+ *
+ * Don't rename keys, and don't add a hue that is not in the project's palette.
+ * See references/identity.md, "Mapping the project's palette".
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* ── Grounds: where things sit ─────────────────────────── */
+  --color-ground: ; /* page background */
+  --color-surface: ; /* cards, forms, panels */
+  --color-tint: ; /* quiet fills: insets, icon tiles, inactive options */
+
+  /* ── Ink: three levels, no more ────────────────────────── */
+  --color-ink: ; /* headings, prices, key facts */
+  --color-ink-soft: ; /* body copy */
+  --color-ink-faint: ; /* captions, units, helper text */
+
+  /* ── Lines ─────────────────────────────────────────────── */
+  --color-line: ; /* card edges and dividers: felt more than seen */
+  --color-line-strong: ; /* input borders: must be visible */
+
+  /* ── Brand: the one strong colour ──────────────────────── */
+  --color-brand: ; /* main button, dark bands, footer, links */
+  --color-brand-hover: ; /* main button while hovering */
+  --color-on-brand: ; /* headings and button text on brand */
+  --color-on-brand-soft: ; /* body copy on brand */
+
+  /* ── Accent: punctuation ───────────────────────────────── */
+  --color-accent: ; /* marks and small fills, not text on light grounds */
+  --color-on-accent: ; /* text on an accent fill */
+
+  /* ── Feedback ──────────────────────────────────────────── */
+  --color-danger: ;
+  --color-danger-tint: ;
+  --color-success: ;
+
+  /* ── Energy classes, best to worst. Use the official scale's colours.
+        Delete this block if the site does not show the scale. ── */
+  --color-label-a4: ; /* A++++ */
+  --color-label-a3: ; /* A+++ */
+  --color-label-a2: ; /* A++ */
+  --color-label-a1: ; /* A+ */
+  --color-label-a: ;
+  --color-label-b: ;
+  --color-label-c: ;
+  --color-label-d: ;
+  --color-label-e: ;
+  --color-label-f: ;
+  --color-label-g: ;
+
+  /* ── Shape: set from the shape language in DESIGN.md ───── */
+  --radius-control: ; /* buttons, inputs, tags */
+  --radius-card: ; /* cards, panels */
+  --radius-media: ; /* photos, video */
+
+  /* ── Depth: hairline first, shadow second. Derived from ink, nothing to fill in ── */
+  --shadow-rest: 0 1px 2px color-mix(in oklab, var(--color-ink) 5%, transparent);
+  --shadow-lift: 0 6px 20px -6px color-mix(in oklab, var(--color-ink) 14%, transparent);
+  --shadow-float: 0 24px 48px -16px color-mix(in oklab, var(--color-ink) 22%, transparent);
+
+  /* ── Motion ────────────────────────────────────────────── */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1); /* fast start, long soft landing */
+}
+
+/* Fonts: point these at the project's fonts, usually next/font variables set on <html>.
+   One family for both is fine. `inline` keeps the variables live. */
+@theme inline {
+  --font-display: ; /* headings, prices, statistics, buttons */
+  --font-text: ; /* everything else */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* sticky nav height plus a little air */
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink-soft);
+    font-family: var(--font-text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    text-wrap: balance;
+    hyphens: auto; /* Dutch compound words are long. Needs a correct <html lang>. */
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  /* Put data-on-brand on dark bands: headings and focus rings switch to the light colours */
+  [data-on-brand] :is(h1, h2, h3, h4) {
+    color: var(--color-on-brand);
+  }
+  [data-on-brand] :focus-visible {
+    outline-color: var(--color-on-brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* One container, one section rhythm. Use these instead of retyping padding. */
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+@utility section-y-tight {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
